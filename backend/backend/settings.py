@@ -165,7 +165,7 @@ STATIC_URL = '/static/'
 # Ruta pública para acceder a los archivos multimedia, por ejemplo: http://localhost:8000/media/archivo.jpg
 MEDIA_URL = '/media/'
 # Ruta absoluta en el sistema de archivos donde se almacenarán los archivos multimedia subidos por los usuarios
-MEDIA_ROOT = 'E:/FileServer/media' # Ruta absoluta en Windows
+MEDIA_ROOT = 'E:/PROJECTS/MOLDES/2026/GHFB/FILESERVER/media' # Ruta absoluta en Windows
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
