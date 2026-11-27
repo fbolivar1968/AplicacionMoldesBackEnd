@@ -159,7 +159,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / "staticfiles"
+#STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # URL que verá el navegador para acceder a los archivos multimedia (subidos por los usuarios)
 # Ruta pública para acceder a los archivos multimedia, por ejemplo: http://localhost:8000/media/archivo.jpg
