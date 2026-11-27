@@ -31,7 +31,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    '10.1.x.x', 'PEGASO', 'localhost', '127.0.0.1', 'ghfb.forjasbolivar.com'
+    '10.1.1.52', 'PEGASO', 'localhost', '127.0.0.1', 'ghfb.forjasbolivar.com'
 ]
 
 
