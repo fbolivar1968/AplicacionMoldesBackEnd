@@ -28,11 +28,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
-    '10.1.2.14', 'localhost', '127.0.0.1', '10.1.2.180', '10.1.1.52',
-    '10.1.0.226', '10.1.1.14', 'ghfb.forjasbolivar.com', 'localhost', '127.0.0.1'
+    '10.1.x.x', 'PEGASO', 'localhost', '127.0.0.1', 'ghfb.forjasbolivar.com'
 ]
 
 
@@ -64,6 +63,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     # 'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -115,13 +115,12 @@ DATABASES = {
 # Se utilizará solo estos orígenes para las solicitudes CORS.
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5174",
-    "http://10.1.0.62:5174", #IP Ethernet - Frontend - Karo
-    "http://10.1.2.180:5174", #IP Wifi - Frontend - Karo
+    "http://127.0.0.1:5174", #IP Ethernet - Frontend - Karo
     'https://ghfb.forjasbolivar.com'
 ]
 
 # Permitir todas las solicitudes CORS (solo para desarrollo)
-CORS_ALLOW_ALL_ORIGINS = True # Desactivar en producción
+CORS_ALLOW_ALL_ORIGINS = False # Desactivar en producción
 
 # REST Framework settings
 # Password validation
@@ -160,12 +159,13 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # URL que verá el navegador para acceder a los archivos multimedia (subidos por los usuarios)
 # Ruta pública para acceder a los archivos multimedia, por ejemplo: http://localhost:8000/media/archivo.jpg
 MEDIA_URL = '/media/'
 # Ruta absoluta en el sistema de archivos donde se almacenarán los archivos multimedia subidos por los usuarios
-MEDIA_ROOT = 'E:/PROJECTS/MOLDES/2026/GHFB/FILESERVER/media' # Ruta absoluta en Windows
+MEDIA_ROOT = BASE_DIR / "media" # Ruta absoluta en Windows
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
